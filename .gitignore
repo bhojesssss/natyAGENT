@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.claude
+CLAUDE.MD
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
