@@ -3,7 +3,7 @@
 // found. Costs 1 Tavily credit and 1 Gemini request.
 // Data is deleted afterwards unless --keep is passed. Development database only.
 import { createAgents } from '../src/agents/index.js';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { ConfigError, loadConfig, loadEnvFile } from '../src/config/env.js';
 import { createRepositories } from '../src/repositories/index.js';
 import { createServices } from '../src/services/index.js';

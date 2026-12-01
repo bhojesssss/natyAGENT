@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, describe, it } from 'node:test';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { loadConfig } from '../src/config/env.js';
 import { AppError } from '../src/utils/AppError.js';
 import { silentLogger } from '../src/utils/logger.js';

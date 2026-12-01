@@ -10,7 +10,9 @@ export function serializeError(error) {
 
 // Runs agent work in the background of this process and records the outcome
 // in agent_runs. `lockKey` prevents two runs of the same job at once.
-export function createAgentRunner({ agentRuns, logger = silentLogger }) {
+// `keepAlive` receives each background promise: on Vercel it is waitUntil,
+// which keeps the function running after the response until the work ends.
+export function createAgentRunner({ agentRuns, logger = silentLogger, keepAlive }) {
   const inFlight = new Set();
   const locks = new Set();
 
@@ -64,6 +66,7 @@ export function createAgentRunner({ agentRuns, logger = silentLogger }) {
       if (lockKey) locks.delete(lockKey);
     });
     inFlight.add(promise);
+    keepAlive?.(promise);
     return run;
   }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, describe, it } from 'node:test';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { loadConfig } from '../src/config/env.js';
 import { AppError } from '../src/utils/AppError.js';
 import { silentLogger } from '../src/utils/logger.js';
@@ -60,6 +60,16 @@ describe('createAgentRunner', () => {
     assert.equal(stored.output_tokens, 5);
     assert.ok(stored.finished_at);
     assert.ok(Number.isInteger(stored.duration_ms));
+  });
+
+  it('hands each background run to keepAlive (waitUntil on Vercel) until it is recorded', async () => {
+    const agentRuns = memoryAgentRuns();
+    const kept = [];
+    const runner = createAgentRunner({ agentRuns, keepAlive: (promise) => kept.push(promise) });
+    const run = await runner.start({ agentName: 'lead_finder', task: async () => ({ output: { ok: true } }) });
+    assert.equal(kept.length, 1);
+    await kept[0];
+    assert.equal(agentRuns.rows.get(run.id).status, 'succeeded');
   });
 
   it('records failures without leaking unexpected error messages', async () => {

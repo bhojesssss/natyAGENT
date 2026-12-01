@@ -6,7 +6,7 @@ import { domainMatchesName, industryGroup, researchByRules, RULES_MODEL } from '
 import { buildResearchSources } from '../src/agents/business-researcher/sources.js';
 import { buildEvidence, createLeadScorer } from '../src/agents/lead-scorer/index.js';
 import { scoreRuleCriteria } from '../src/agents/lead-scorer/rules.js';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { loadConfig } from '../src/config/env.js';
 import { AppError } from '../src/utils/AppError.js';
 import { silentLogger } from '../src/utils/logger.js';

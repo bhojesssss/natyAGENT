@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, describe, it } from 'node:test';
 import { INDUSTRY_CATALOG, INDUSTRY_GROUP_LINKS, STARTER_INDUSTRIES } from '../src/agents/lead-finder/industries.js';
 import { placeCategoriesFor } from '../src/agents/lead-finder/categories.js';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { loadConfig } from '../src/config/env.js';
 import { AppError } from '../src/utils/AppError.js';
 import { silentLogger } from '../src/utils/logger.js';

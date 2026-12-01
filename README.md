@@ -81,6 +81,21 @@ Apply every file in `database/migrations/` **in filename order** to a **developm
 All tables have RLS enabled without policies, so only the service-role key can access them.
 The schema enforces at the database level that an outbound `sent` event requires a human-approved draft and a recipient that is not on the suppression list.
 
+## Deploy the backend to Vercel
+
+`backend/server.js` is the only Express entrypoint: locally it listens on `HOST:PORT`; on Vercel (`VERCEL` is set) it is exported as the default handler and Vercel runs it as one Function with Fluid compute.
+
+1. Vercel → New Project → import this repository. **Root Directory: `backend`**. Framework preset: Express (detected). No build command.
+2. Add the environment variables from `backend/.env` (Production): `NODE_ENV=production`, `TRUST_PROXY=1`, `INTERNAL_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` (and the fallback/AI settings you use), `GEOAPIFY_API_KEY`, `TAVILY_API_KEY`, the `OUTREACH_*` and `SMTP_*` values. `HOST`/`PORT` are not used on Vercel.
+3. Deploy, then check `https://<project>.vercel.app/api/health` (200) and `/api/health/integrations` with the `x-api-key` header.
+4. In the site that hosts the dashboard, set `AGENT_API_URL=https://<project>.vercel.app` and `AGENT_API_KEY=<INTERNAL_API_KEY>`.
+
+How the agent behaves there:
+
+- Searches and analyses answer at once and keep running after the response through `waitUntil`, within the Function's maximum duration (Hobby and Pro default: 300 s). One search or analysis takes well under that.
+- Several instances can run at once, so on start-up only runs older than 35 minutes are marked interrupted, and the "one run per job" lock is per instance.
+- Vercel's Hobby plan is for personal, non-commercial use; running NATY's acquisition tool there needs the Pro plan.
+
 ## Run & test
 
 ```bash

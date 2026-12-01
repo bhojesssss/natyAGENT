@@ -68,16 +68,19 @@ export function createAgentRunRepository(supabase) {
 
   // Runs execute in this process; anything still active at startup was cut
   // off by a restart and will never finish.
-  async function failInterrupted() {
-    const { data, error } = await db()
+  // `startedBefore` limits this to runs no live instance can still be working
+  // on; on Vercel other instances may be mid-run when a new one starts.
+  async function failInterrupted({ startedBefore } = {}) {
+    let query = db()
       .from('agent_runs')
       .update({
         status: 'failed',
         finished_at: new Date().toISOString(),
         error: { code: 'INTERRUPTED', message: 'The server stopped before this run finished' },
       })
-      .in('status', ACTIVE_STATUSES)
-      .select('id');
+      .in('status', ACTIVE_STATUSES);
+    if (startedBefore) query = query.lt('started_at', startedBefore);
+    const { data, error } = await query.select('id');
     if (error) throw mapDbError(error, 'fail interrupted agent runs');
     return data.length;
   }

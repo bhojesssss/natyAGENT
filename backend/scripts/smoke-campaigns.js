@@ -1,7 +1,7 @@
 // Live end-to-end check of the Campaign API against the configured Supabase
 // database. Creates "[smoke-test]" campaigns and deletes them afterwards.
 // Run only against a development database.
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { ConfigError, loadConfig, loadEnvFile } from '../src/config/env.js';
 import { createRepositories } from '../src/repositories/index.js';
 import { createServices } from '../src/services/index.js';

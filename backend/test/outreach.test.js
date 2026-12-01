@@ -4,7 +4,7 @@ import { after, before, beforeEach, describe, it } from 'node:test';
 import { checkAiDraft, createOutreachGenerator } from '../src/agents/outreach-generator/index.js';
 import { buildTemplateMessage, OPT_OUT, selectAngle, TEMPLATE_MODEL } from '../src/agents/outreach-generator/templates.js';
 import nodemailer from 'nodemailer';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { loadConfig } from '../src/config/env.js';
 import { classifySendError, createMailer } from '../src/services/mailer.js';
 import { AppError } from '../src/utils/AppError.js';

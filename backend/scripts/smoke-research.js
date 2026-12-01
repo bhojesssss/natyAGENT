@@ -4,7 +4,7 @@
 // database (useful before migrations are applied or when tuning prompts).
 // Costs per lead: 1 Tavily credit + 1 Gemini request.
 import { createAgents } from '../src/agents/index.js';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { ConfigError, loadConfig, loadEnvFile } from '../src/config/env.js';
 import { createRepositories } from '../src/repositories/index.js';
 import { createServices } from '../src/services/index.js';
